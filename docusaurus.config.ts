@@ -246,6 +246,20 @@ function resolveSitemapLastmod(url: string): string | undefined {
     return getFileLastmod('src/pages/showcase.tsx');
   }
 
+  if (pathWithoutLocale === '/changelog') {
+    const changelogDataDir = path.join(__dirname, 'src/data/changelog');
+    const changelogFiles = fs.existsSync(changelogDataDir)
+      ? fs
+          .readdirSync(changelogDataDir)
+          .filter((entry) => entry.endsWith('.ts') || entry.endsWith('.tsx'))
+          .map((entry) => `src/data/changelog/${entry}`)
+      : [];
+    return getMaxDate([
+      getFileLastmod('src/pages/changelog.tsx'),
+      ...changelogFiles.map((relPath) => getFileLastmod(relPath)),
+    ]);
+  }
+
   if (pathWithoutLocale === '/docs') {
     return getFileLastmod(
       isEnglish
@@ -599,6 +613,7 @@ const config: Config = {
         },
         {to: '/blog', label: '博客', position: 'left'},
         {to: '/showcase', label: '案例展示', position: 'left'},
+        {to: '/changelog', label: '更新日志', position: 'left'},
         {
           href: 'https://larktun.com',
           label: '官方网站',
@@ -656,6 +671,10 @@ const config: Config = {
             {
               label: '案例展示',
               to: '/showcase',
+            },
+            {
+              label: '更新日志',
+              to: '/changelog',
             },
             {
               label: '文档首页',
