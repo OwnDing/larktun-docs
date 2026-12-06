@@ -31,6 +31,10 @@
     "message": "Showcase",
     "description": "The label of footer link with label=案例展示 linking to /showcase"
   },
+  "link.item.label.更新日志": {
+    "message": "Changelog",
+    "description": "The label of footer link with label=更新日志 linking to /changelog"
+  },
   "link.item.label.文档首页": {
     "message": "Docs Home",
     "description": "The label of footer link with label=文档首页 linking to /docs"

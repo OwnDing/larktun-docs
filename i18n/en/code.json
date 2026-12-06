@@ -204,7 +204,7 @@
     "message": "Open related docs"
   },
   "homepage.features.eyebrow": {
-    "message": "Content Architecture"
+    "message": "Explore"
   },
   "homepage.features.mesh.eyebrow": {
     "message": "Zero-Trust Mesh"
@@ -246,25 +246,55 @@
     "message": "Docs"
   },
   "homepage.entries.docs.description": {
-    "message": "Product overview, deployment modes, onboarding flows, and troubleshooting."
+    "message": "Product overview, installation, configuration, and troubleshooting guides."
   },
   "homepage.entries.blog.title": {
     "message": "Blog"
   },
   "homepage.entries.blog.description": {
-    "message": "Release notes, best practices, and content updates live here."
+    "message": "Engineering deep dives, architecture notes, and product updates."
   },
   "homepage.entries.showcase.title": {
     "message": "Scenarios"
   },
   "homepage.entries.showcase.description": {
-    "message": "Entry points for distributed engineering, IT operations, and enterprise remote work."
+    "message": "Practical setups for remote work, engineering access, NAS access, and IT operations."
+  },
+  "homepage.entries.changelog.title": {
+    "message": "Changelog"
+  },
+  "homepage.entries.changelog.description": {
+    "message": "Track version releases across Windows, macOS, Linux, Docker, OpenWrt, and mobile clients."
+  },
+  "homepage.primaryHint.product": {
+    "message": "Zero-trust networking and multi-tenant architecture"
+  },
+  "homepage.primaryHint.quickStart": {
+    "message": "Connect your first device in minutes"
+  },
+  "homepage.primaryHint.deploy": {
+    "message": "SaaS, dedicated, and self-hosted relay options"
+  },
+  "homepage.primaryHint.troubleshooting": {
+    "message": "Connectivity checks and diagnostic guides"
+  },
+  "homepage.releaseBox.title": {
+    "message": "Latest Versions"
+  },
+  "homepage.releaseBox.viewAll": {
+    "message": "Changelog"
+  },
+  "homepage.directory.eyebrow": {
+    "message": "Index"
+  },
+  "homepage.directory.heading": {
+    "message": "Documentation Directory"
   },
   "homepage.features.heading": {
-    "message": "Structure content around real product capabilities"
+    "message": "Docs & Resources"
   },
   "homepage.features.subheading": {
-    "message": "Product docs, topic guides, and practical cases are organized around zero-trust networking, remote access, access governance, deployment, and real-world scenarios."
+    "message": "Documentation, guides, and examples covering zero-trust networking, remote access, multi-platform setup, access control, and real-world deployments."
   },
   "homepage.link.product": {
     "message": "Product Overview"
@@ -284,6 +314,12 @@
   "homepage.link.concepts": {
     "message": "Core Concepts"
   },
+  "homepage.link.acls": {
+    "message": "ACLs Introduction"
+  },
+  "homepage.link.routes": {
+    "message": "Routes Introduction"
+  },
   "homepage.link.deploy": {
     "message": "Deployment Modes and Configuration"
   },
@@ -301,6 +337,9 @@
   },
   "homepage.link.showcase": {
     "message": "Showcase"
+  },
+  "homepage.link.changelog": {
+    "message": "Changelog"
   },
   "homepage.section.common": {
     "message": "Common Links"
