@@ -237,6 +237,15 @@ export default function ChangelogPage(): ReactNode {
 
   const selectedPlatformMeta =
     selectedPlatform !== 'all' ? PLATFORM_MAP[selectedPlatform] : null;
+  const latestEntryIds = useMemo(
+    () =>
+      new Set(
+        PLATFORM_LATEST_SUMMARIES.map((item) => item.latest?.id).filter(
+          (id): id is string => Boolean(id),
+        ),
+      ),
+    [],
+  );
 
   return (
     <Layout title={pageTitle} description={pageDescription}>
@@ -665,7 +674,14 @@ export default function ChangelogPage(): ReactNode {
                               </span>
                             ) : (
                               <span className={clsx(styles.statusTag, styles.statusTagReleased)}>
-                                {entry.date ?? (isEn ? 'Current Release' : '当前版本')}
+                                {entry.date ??
+                                  (latestEntryIds.has(entry.id)
+                                    ? isEn
+                                      ? 'Current Release'
+                                      : '当前版本'
+                                    : isEn
+                                      ? 'Released'
+                                      : '已发布')}
                               </span>
                             )}
 
