@@ -21,6 +21,48 @@ import type {ChangelogEntry} from './types';
  */
 export const CHANGELOG_2026: ChangelogEntry[] = [
   {
+    id: 'ios-1.20',
+    version: '1.20',
+    date: '2026-12-13',
+    status: 'released',
+    channel: 'stable',
+    platforms: ['ios'],
+    title: {
+      zh: '支持 iPhone Duo，新增 TCP P2P 直连功能',
+      en: 'Added iPhone Duo support and TCP P2P direct connection',
+    },
+    summary: {
+      zh: 'iOS 客户端升级至 1.20 版本，支持 iPhone Duo，并新增 TCP P2P 直连功能，提升复杂网络及 UDP 受限环境下的直连成功率与传输稳定性。',
+      en: 'Larktun for iOS 1.20 adds iPhone Duo support and introduces TCP P2P direct connections, improving peer-to-peer reachability and stability in UDP-restricted networks.',
+    },
+    changes: {
+      added: [
+        {
+          text: {
+            zh: '支持 iPhone Duo，适配新设备形态与日常使用体验。',
+            en: 'Added support for iPhone Duo.',
+          },
+        },
+        {
+          text: {
+            zh: '新增 TCP P2P 直连功能，在 UDP 受限或运营商限速环境下可建立基于 TCP 的点对点直连链路。',
+            en: 'Added TCP P2P direct connection support to establish peer-to-peer links over TCP in UDP-restricted or throttled networks.',
+          },
+        },
+      ],
+    },
+    links: [
+      {
+        label: {zh: 'iOS 客户端功能介绍', en: 'iOS App Overview'},
+        to: '/docs/introduction/ios-app-overview',
+      },
+      {
+        label: {zh: 'iOS 第三方登录说明', en: 'iOS Third-Party Login'},
+        to: '/docs/getting-started/ios-third-party-login',
+      },
+    ],
+  },
+  {
     id: 'desktop-linux-1.0.3',
     version: '1.0.3',
     status: 'released',
