@@ -196,6 +196,7 @@ All connected devices see the same desktop. Share network access and tokens only
 | Subnet route is approved but connection fails | Check the router's access to the target, forwarding configuration, and the target firewall |
 | Subnet connection stays in negotiation | Check TCP `8771` and `3478` and the embedded relay; a successful Ping alone does not verify remote control |
 | Token is rejected | Use the target Host's token, rather than a Larktun password or Auth Key |
+| Windows connects but shows a black screen | A headless Windows PC without a monitor outputs no desktop frames; install a virtual display following [Windows Headless WebRTC Black Screen](../troubleshooting/windows-webrtc-black-screen-virtual-display) |
 | No picture on Mac | Check Screen Recording permission and restart Larktun Host as prompted |
 | Mac desktop is visible but input fails | Check Accessibility permission and whether this device is currently view-only |
 | Another device has taken control | Select Take Control in the viewing banner to switch the shared desktop's controller |

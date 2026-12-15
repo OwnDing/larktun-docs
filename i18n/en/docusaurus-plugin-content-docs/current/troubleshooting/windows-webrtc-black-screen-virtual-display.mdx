@@ -1,0 +1,143 @@
+---
+title: "Windows Headless WebRTC Black Screen: Fix with a Virtual Display"
+description: Connected to a headless Windows PC via Larktun WebRTC remote control but only seeing a black screen? Learn why it happens and install ParsecVDisplay virtual display to restore video immediately.
+keywords:
+  - Windows headless WebRTC black screen
+  - Larktun WebRTC black screen
+  - Windows no monitor remote control black screen
+  - ParsecVDisplay virtual display driver
+  - Windows virtual monitor headless PC
+  - WebRTC connected but black screen
+sidebar_label: Windows Headless Black Screen
+sidebar_position: 5
+---
+
+import Head from '@docusaurus/Head';
+
+When a target Windows computer—such as a mini PC, home server, lab workstation, or desktop with its monitor unplugged—has **no physical display connected**, using **Larktun WebRTC remote control** can produce a specific symptom:
+
+- The Larktun app reports that the **connection succeeded** (no token error, ACL denial, or timeout);
+- However, the remote desktop viewport stays **completely black** with no visible Windows desktop.
+
+**The fix is straightforward:** install a software virtual display on the Windows host so Windows renders an active desktop framebuffer. Once a virtual screen is present, WebRTC remote control video immediately works normally.
+
+:::important[Confirm this matches your symptom]
+This page specifically covers **"WebRTC connects successfully to a headless Windows PC, but shows a black screen."** If your session cannot connect at all, rejects your token, or hangs during negotiation, check TCP ports `8771` / `3478`, Host service status, and ACLs in the [WebRTC Remote Control Guide](../getting-started/webrtc-remote-control) first.
+:::
+
+## Why Does a Headless Windows PC Show a Black Screen?
+
+Larktun WebRTC Host captures the live desktop frames output by Windows' graphics pipeline.
+
+When **no physical monitor is attached** (or the monitor is physically disconnected / powered off so the GPU detects zero display outputs), Windows stops maintaining an active display output and desktop framebuffer. As a result:
+
+1. Your Larktun private network link and WebRTC session establish normally, so the app shows **Connected**;
+2. Because Windows has no active display surface for the Host to capture, no rendered desktop frames arrive—leaving the client screen **black**.
+
+Installing a virtual display driver registers a virtual monitor with Windows so the OS renders the desktop normally and WebRTC Host can capture and stream it.
+
+## How to Fix: Install ParsecVDisplay Virtual Display
+
+You can download **ParsecVDisplay v0.45** (powered by the Parsec Virtual Display Driver) directly from Larktun's download mirror. It supports **64-bit Windows 10, Windows 11, and Windows Server 2019+** and lets you create software virtual displays without buying a physical dummy plug.
+
+### Step 1: Download the Virtual Display Installer
+
+Download the installer onto the target Windows computer:
+
+- **Direct download:** [ParsecVDisplay-v0.45-setup.exe](https://download2.larktun.com/ParsecVDisplay-v0.45-setup.exe)
+
+:::tip[Already headless and cannot see the screen to install?]
+If the Windows PC currently has no monitor attached, you can complete the one-time installation in either of two ways:
+- Temporarily attach a monitor or TV to install and configure ParsecVDisplay, then unplug it afterward;
+- If the host runs **Windows Pro or Enterprise**, sign in once using [Microsoft RDP Remote Desktop](../getting-started/rdp-remote-desktop) (RDP creates its own virtual session independent of physical monitors), download and install ParsecVDisplay, and then switch back to WebRTC remote control.
+:::
+
+### Step 2: Run the Setup Wizard
+
+1. Double-click `ParsecVDisplay-v0.45-setup.exe` and grant **Administrator (UAC)** permission when prompted so the installer can register the virtual display driver.
+2. If Windows SmartScreen warns about an unrecognized publisher, verify the file came from `https://download2.larktun.com/ParsecVDisplay-v0.45-setup.exe`, then choose **More info → Run anyway**.
+3. Follow the installer prompts using the default options to complete installation.
+
+### Step 3: Add a Virtual Display and Set Resolution
+
+1. Launch **ParsecVDisplay** (it also appears as a Windows system tray icon).
+2. Confirm the driver status is active, then click **Add Display** to create a virtual monitor.
+3. Right-click the new virtual display—or open Windows **Settings → System → Display**—to set a comfortable resolution and refresh rate:
+   - For everyday phone/tablet WebRTC remote control, **`1920×1080` at 60Hz** is a great starting point balancing clarity and bandwidth;
+   - You can increase to 2K/4K or add custom resolutions based on your client screen and network capacity.
+
+### Step 4: Enable Recommended Unattended Options
+
+To keep the virtual screen working smoothly during unattended operation, enable these options in **ParsecVDisplay**:
+
+| Recommended Option | What It Does |
+| --- | --- |
+| **Run on Startup** | Automatically starts ParsecVDisplay when you sign in to Windows |
+| **Fallback Display** | Automatically activates a virtual screen whenever no physical display is detected |
+| **Keep Screen On** | Prevents display sleep or screensavers from interrupting remote capture |
+
+### Step 5: Reconnect via Larktun WebRTC
+
+Return to the **Larktun app** on your iPhone, iPad, Android phone, or tablet and reconnect to **WebRTC remote control**. Your Windows desktop should now appear and respond to input normally.
+
+If your computer later has both a physical monitor and a virtual display connected, use the **multi-display switcher** in the Larktun WebRTC toolbar to pick the screen you want to view.
+
+## Important Notes
+
+1. **Keep ParsecVDisplay running in the system tray:** The Parsec Virtual Display Driver relies on a background heartbeat from ParsecVDisplay. Fully exiting the tray app automatically removes the virtual display after roughly a second, causing the screen to go black again. Minimize it to the tray instead of quitting.
+2. **After a reboot before first Windows sign-in:** ParsecVDisplay runs inside a signed-in user session. If a headless PC reboots and stops at the pre-login screen without automatic sign-in, the user-session virtual screen may not be active yet. If you need hardware-level display output from BIOS and the pre-login screen after every reboot, pair your host with an inexpensive **HDMI or DisplayPort dummy plug**.
+3. **Check Windows power settings:** For reliable unattended remote control, disable automatic Sleep/Hibernate in Windows Power Settings so the PC stays reachable.
+
+<Head>
+  <script type="application/ld+json">{JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: 'Why does Larktun WebRTC connect to my headless Windows PC but show a black screen?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'When Windows detects no physical display, it stops rendering an active desktop framebuffer. Although the Larktun network and WebRTC session succeed, the Host has no active display frames to capture. Installing a virtual display driver such as ParsecVDisplay restores video immediately.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Why did the screen turn black again after installing ParsecVDisplay?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Make sure ParsecVDisplay is still running in the Windows system tray (exiting it detaches the virtual monitor automatically), confirm Fallback Display, Run on Startup, and Keep Screen On are enabled, and verify Windows has not entered Sleep mode.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Do I still need an HDMI dummy plug if I install ParsecVDisplay?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'For most unattended Windows hosts that remain signed in, ParsecVDisplay is sufficient on its own. If you need guaranteed display output immediately after a cold reboot before any user signs in, an inexpensive HDMI or DisplayPort hardware dummy plug is a reliable complement.',
+        },
+      },
+    ],
+  })}</script>
+</Head>
+
+## Frequently Asked Questions (FAQ)
+
+### Why does Larktun WebRTC connect to my headless Windows PC but show a black screen?
+
+When Windows detects no physical display, it stops rendering an active desktop framebuffer. Although the Larktun network and WebRTC session succeed, the Host has no active display frames to capture. Installing a virtual display driver such as **ParsecVDisplay** restores video immediately.
+
+### Why did the screen turn black again after installing ParsecVDisplay?
+
+Make sure **ParsecVDisplay** is still running in the Windows system tray (exiting it detaches the virtual monitor automatically). Also confirm **Fallback Display**, **Run on Startup**, and **Keep Screen On** are enabled, and verify Windows has not entered Sleep mode.
+
+### Do I still need an HDMI dummy plug if I install ParsecVDisplay?
+
+For most unattended Windows hosts that remain signed in, **ParsecVDisplay** is sufficient on its own. If you need guaranteed display output immediately after a cold reboot before any user signs in, an inexpensive **HDMI or DisplayPort hardware dummy plug** is a reliable complement.
+
+## Related Docs
+
+- [WebRTC Remote Control Guide](../getting-started/webrtc-remote-control)
+- [Microsoft RDP Remote Desktop Guide](../getting-started/rdp-remote-desktop)
+- [Common Issues](./common-issues)
+- [Diagnostics](./diagnostics)
