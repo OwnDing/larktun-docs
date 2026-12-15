@@ -1,0 +1,228 @@
+---
+slug: larktun-ios-v1-20-iphone-duo-tcp-p2p
+title: "Larktun iOS v1.20: iPhone Duo Support and TCP P2P Direct Connections"
+description: "Larktun iOS v1.20 adds iPhone Duo foldable support and TCP P2P direct connections for UDP-restricted networks. No system VPN needed—available on the App Store."
+authors: [ownding]
+tags: [larktun, mobile, remote-access, remote-work, zero-trust-networking, tsnet, vpn]
+keywords:
+  - Larktun iOS 1.20
+  - Larktun v1.20
+  - iPhone Duo remote desktop
+  - iPhone Duo SSH client
+  - iPhone Duo mesh VPN
+  - foldable iPhone remote access
+  - TCP P2P direct connection
+  - TCP hole punching mesh VPN
+  - UDP throttled P2P direct connection
+  - iOS mesh networking without VPN permission
+  - Larktun App Store download
+image: /img/blog/ios-v1-20-iphone-duo-tcp-p2p/ios-v1-20-overview-en.svg
+---
+
+import Head from '@docusaurus/Head';
+
+**Larktun for iOS v1.20 is out now and available to download or update directly from the [App Store](https://apps.apple.com/app/云雀通/id6767086284)—including the Mainland China App Store, with no overseas Apple ID required.**
+
+This release focuses on two practical upgrades that improve mobile remote access right away:
+
+1. **Native support for Apple's foldable iPhone Duo**: adapted for both quick one-handed checks on the outer screen and full workbench productivity on the unfolded 7.6-inch inner display;
+2. **TCP P2P direct connections**: establish peer-to-peer links over TCP when UDP is blocked, rate-limited, or heavily throttled—boosting direct connection reachability and stability on mobile, campus, hotel, and corporate networks.
+
+As always, Larktun for iOS runs its mesh stack inside the app via `tsnet`, **without requiring system VPN permission**, so it coexists cleanly with corporate VPNs and other network tools.
+
+{/* truncate */}
+
+![Larktun iOS v1.20 release overview: native iPhone Duo foldable support, TCP P2P direct connections paired with desktop and Linux v1.0.3+, available directly on the App Store](/img/blog/ios-v1-20-iphone-duo-tcp-p2p/ios-v1-20-overview-en.svg)
+
+## What's New in Larktun iOS v1.20 at a Glance
+
+| Area | What Changed in v1.20 | Practical Benefit |
+| --- | --- | --- |
+| **Foldable Form Factor** | **Native iPhone Duo support** | Avoids cramped letterboxed compatibility views; glance at device status when folded, and unfold the 7.6-inch canvas for SSH, RDP, WebRTC remote control, and multi-tab browsing |
+| **Direct Connectivity** | **TCP P2P direct connection** | Works around carrier UDP QoS throttling, packet loss, and UDP-restrictive firewalls to keep peer-to-peer traffic direct instead of falling back to relays |
+| **Cross-Platform Pairing** | Pairs with **Windows / macOS / Linux v1.0.3+** | End-to-end TCP P2P direct links between your iOS device and desktop or Linux hosts for smoother remote desktop, SSH, and file transfers |
+| **Easy Distribution** | **[Direct App Store download](https://apps.apple.com/app/云雀通/id6767086284)** · No system VPN | Install or update directly from the App Store (including China Mainland); in-app networking never hijacks your device's system VPN slot |
+
+## Built for iPhone Duo: From Quick Checks to a Pocket Remote Workbench
+
+Until recently, mobile remote access forced a trade-off. A regular iPhone is always in your pocket, yet reading dense SSH logs, controlling a Windows or Mac desktop, or navigating complex NAS web dashboards feels tight on a standard phone display. An iPad offers great multi-tab and external display ergonomics, but you do not carry it everywhere.
+
+Apple's foldable **iPhone Duo** bridges that gap with a compact **5.4-inch outer display** when folded and a **7.6-inch inner screen** when opened. Without native foldable adaptation, apps often get constrained inside letterboxed black bars on the inner screen, leaving half the workspace unused.
+
+**Larktun iOS v1.20 adds native support for iPhone Duo**, so your private-network workflow moves naturally between folded and unfolded states:
+
+### Folded (5.4-inch Outer Screen): Fast One-Handed Triage
+
+When commuting, stepping out of a meeting, or checking an alert on the go, you can handle quick actions without even unfolding the phone:
+
+- **Instant device status**: see whether your home NAS, router, office workstation, or cloud servers are online;
+- **One-tap Ping diagnostics**: check latency and see whether your path is direct or relayed;
+- **Files and AI Assistant**: glance at received logs and screenshots, or ask the built-in [AI Assistant](/docs/introduction/ai-assistant) to find a device or service entry point.
+
+### Unfolded (7.6-inch Inner Screen): A True Mobile Workbench
+
+When a quick glance turns into real hands-on work, unfold iPhone Duo and put Larktun's built-in tools to work across the larger display:
+
+- **Clearer WebRTC remote control & RDP sessions**: operate your Windows PC or Mac with readable UI details, touch or mouse-trackpad controls, and shortcut keys—far more comfortable than squinting at a narrow screen (see the [WebRTC Remote Control Guide](/docs/getting-started/webrtc-remote-control));
+- **Roomier SSH terminal & SFTP file management**: see more terminal rows and columns while tailing logs, editing configs, or transferring files over SFTP without the on-screen keyboard crowding out your work;
+- **Multi-tab built-in browser for private web UIs**: open OpenWrt, Synology DSM, Home Assistant, Grafana, Swagger, or ComfyUI inside one app without juggling external browsers;
+- **Smart Discovery and favorites**: automatically discover services across your private network and jump straight in from your favorites.
+
+Crucially, all of this still runs on Larktun's **no-VPN in-app networking (`tsnet`)**. Even when your iPhone Duo is connected to a corporate VPN or another proxy profile, opening Larktun leaves your system network untouched while giving you clean access to your private devices (learn more in [iOS Mesh Networking Without VPN Permission](/docs/topics/ios-app-without-vpn-permission)).
+
+## New TCP P2P Direct Connections: Better Direct Reachability When UDP Is Restricted
+
+Beyond iPhone Duo support, **TCP P2P direct connection** is a major networking upgrade that benefits **every iPhone and iPad user running v1.20**.
+
+### Why Traditional UDP-Only P2P Struggles on Real-World Networks
+
+WireGuard-based mesh networks traditionally rely on **UDP hole-punching** to establish direct peer-to-peer connections. On clean broadband links, UDP is lightweight and fast.
+
+In real-world mobile and enterprise networks, however, UDP often hits roadblocks:
+
+- **Carrier UDP QoS throttling and packet loss**: cellular 4G/5G carriers, cross-ISP links, and peak-hour broadband routes frequently rate-limit or drop sustained UDP flows;
+- **Strict enterprise, campus, and hotel Wi-Fi firewalls**: many managed networks restrict outbound non-standard UDP ports while still allowing standard TCP connections;
+- **Hostile NAT traversal failures**: when UDP hole-punching fails, traffic falls back to a relay (DERP) server. Relays keep devices reachable, but add an extra hop and can cap throughput for heavy workloads like desktop streaming or large file transfers.
+
+### How TCP P2P Direct Works in v1.20
+
+With Larktun iOS v1.20, when UDP is blocked, heavily throttled, or unable to punch through NAT cleanly, Larktun can establish a **direct peer-to-peer link over TCP**—avoiding unnecessary relay detours whenever a direct TCP path is possible.
+
+Here is how Larktun's three connectivity tiers complement each other:
+
+| Connection Path | Best Suited For | Key Advantage |
+| --- | --- | --- |
+| **UDP P2P Direct** | Standard broadband, open NATs, unrestricted UDP paths | Classic low-overhead WireGuard direct path with minimal latency |
+| **TCP P2P Direct (New in v1.20)** | **UDP-blocked firewalls, carrier UDP QoS throttling, campus / hotel / corporate Wi-Fi** | Keeps traffic peer-to-peer over TCP when UDP degrades or fails, improving stability and reachability |
+| **Managed / Dedicated / Self-Hosted DERP** | Extreme symmetric NATs or isolated networks where all direct paths are blocked | Seamless encrypted fallback via built-in China shared relays, dedicated relays, or your own self-hosted DERP |
+
+In day-to-day use, the improvement shows up immediately in latency-sensitive and bandwidth-heavy tasks:
+
+- **Steadier WebRTC remote control and RDP**: fewer frame freezes, stutters, or abrupt drops caused by carrier UDP packet loss;
+- **Snappier SSH interactivity**: more responsive typing and log streaming from hotel Wi-Fi, high-speed rail cellular networks, or restricted office LANs;
+- **Faster SFTP, file transfers, and NAS web access**: bypasses shared relay bottlenecks so you can make better use of each side's actual bandwidth.
+
+To stay transparent about real-world networking boundaries: TCP P2P significantly expands direct-connection success in UDP-hostile environments, though final reachability and throughput still depend on each side's NAT behavior, firewall policy, and ISP bandwidth. Whenever both UDP and TCP direct paths are blocked, Larktun still automatically falls back to an end-to-end encrypted DERP relay—keeping every session protected by zero-trust device identity and ACLs.
+
+### Update Your Desktop & Linux Clients to v1.0.3+ Too
+
+Peer-to-peer TCP direct connections require **both sides** to support the capability. We recently shipped TCP P2P direct connection support across **Windows, macOS, and Linux in v1.0.3** (see the [changelog](/changelog)).
+
+To get TCP P2P direct links between your iPhone Duo, iPhone, or iPad and your computers or servers, make sure your **Windows, macOS, and Linux clients are also updated to v1.0.3 or later**.
+
+## How to Download or Update to Larktun v1.20
+
+Getting started takes just a couple of minutes:
+
+1. **Download or update directly from the App Store**
+   - Open the **[Larktun App Store page](https://apps.apple.com/app/云雀通/id6767086284)** directly, or search for **"Larktun"** / **"云雀通"** on the App Store on your **iPhone Duo, iPhone, or iPad** (available on both the Mainland China App Store and global storefronts—no overseas Apple ID needed) to install or update to **v1.20**;
+   - You can also view all platform installers on the [Larktun Download Page](https://larktun.com/download).
+2. **Update your Windows, macOS, and Linux peers to v1.0.3+**
+   - Grab the latest desktop packages from the [Larktun Download Page](https://larktun.com/download), or follow the [Linux Installation Guide](/docs/getting-started/linux-install-larktun) to update your Linux nodes so both ends can negotiate TCP P2P direct paths.
+3. **Verify your connection path**
+   - Open Larktun on iOS and run **Ping** or connection diagnostics against any online device to inspect live latency and direct/relay status.
+
+New to Larktun? Follow our [Quick Start Guide](/docs/getting-started/quick-start) to bring your devices online in minutes. Already running Tailscale or self-hosted Headscale? You can still install Larktun v1.20 directly from the App Store and use [iOS Third-Party Login](/docs/getting-started/ios-third-party-login) with an Auth Key to enjoy iPhone Duo support and no-VPN SSH, SFTP, and private web browsing right away.
+
+## Practical Ways to Use v1.20 Today
+
+- **Travel remote control without packing a laptop**: on hotel Wi-Fi or train cellular data, unfold iPhone Duo to its 7.6-inch screen and use WebRTC remote control or RDP over TCP P2P direct to check an export job or tweak a document on your office PC.
+- **Reliable SSH under carrier UDP throttling**: troubleshoot a Linux server or pull logs over SFTP on 5G networks that heavily throttle UDP—pairing iOS v1.20 with Linux v1.0.3 keeps the link steady.
+- **Dual-network convenience without VPN conflicts**: keep your company VPN active on iPhone Duo while opening Larktun to check your home OpenWrt router, Synology NAS, or private AI agent services—with zero VPN slot juggling.
+
+<Head>
+  <script type="application/ld+json">{JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: 'Can I download Larktun iOS v1.20 directly from the App Store, including the Mainland China App Store?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Yes. Larktun for iOS v1.20 is available directly on the App Store, including the Mainland China App Store, without needing an overseas Apple ID. Open https://apps.apple.com/app/云雀通/id6767086284 or search for "Larktun" / "云雀通" in the App Store to install or update, or visit larktun.com/download for all platforms.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'I do not own an iPhone Duo. Is v1.20 still worth updating on a regular iPhone or iPad?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Yes. TCP P2P direct connections in v1.20 apply to all supported iPhone and iPad models. In UDP-restricted corporate, hotel, campus, or throttled mobile networks, TCP P2P improves direct connection reachability and stability for WebRTC remote control, RDP, SSH, and file transfers.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Do I need to manually configure TCP P2P direct connections or update my other devices?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'No manual network tuning is required—Larktun automatically negotiates available direct paths. However, because TCP P2P requires both ends to support it, you should also update your Windows, macOS, and Linux clients to v1.0.3 or newer.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Does TCP P2P replace UDP direct connections or DERP relays?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'No, it complements them. Standard networks continue to use low-overhead UDP P2P direct links; UDP-restricted or throttled networks can establish TCP P2P direct links; and extreme NAT environments still fall back seamlessly to end-to-end encrypted managed, dedicated, or self-hosted DERP relays.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Does Larktun require system VPN permission on iPhone Duo?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'No. Larktun for iOS embeds networking inside the app using tsnet, so it never requires a system VPN profile, never routes traffic from other apps, and runs cleanly alongside corporate VPNs.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Can I still use third-party Tailscale or Headscale login in v1.20?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Yes. You can enjoy iPhone Duo support and no-VPN SSH, SFTP, and private web browsing with third-party Tailscale or Headscale login. For end-to-end TCP P2P direct connections, both peers should run Larktun clients (iOS v1.20+ and desktop/Linux v1.0.3+) on a Larktun network.',
+        },
+      },
+    ],
+  })}</script>
+</Head>
+
+## Frequently Asked Questions (FAQ)
+
+### Can I download Larktun iOS v1.20 directly from the App Store, including the Mainland China App Store?
+
+Yes. Larktun for iOS v1.20 is available directly on the **App Store**, including the Mainland China App Store, without needing an overseas Apple ID. Open the [Larktun App Store page](https://apps.apple.com/app/云雀通/id6767086284) directly or search for **"Larktun"** / **"云雀通"** in the App Store to install or update, or visit the [Larktun Download Page](https://larktun.com/download) for all platforms.
+
+### I do not own an iPhone Duo. Is v1.20 still worth updating on a regular iPhone or iPad?
+
+Yes. **TCP P2P direct connections** in v1.20 apply to all supported iPhone and iPad models. In UDP-restricted corporate, hotel, campus, or throttled mobile networks, TCP P2P improves direct connection reachability and stability for WebRTC remote control, RDP, SSH, and file transfers.
+
+### Do I need to manually configure TCP P2P direct connections or update my other devices?
+
+No manual network tuning is required—Larktun automatically negotiates available direct paths. However, because TCP P2P requires both ends to support it, you should also update your **Windows, macOS, and Linux clients to v1.0.3 or newer**.
+
+### Does TCP P2P replace UDP direct connections or DERP relays?
+
+No, it complements them. Standard networks continue to use low-overhead UDP P2P direct links; UDP-restricted or throttled networks can establish TCP P2P direct links; and extreme NAT environments still fall back seamlessly to end-to-end encrypted managed, dedicated, or self-hosted DERP relays.
+
+### Does Larktun require system VPN permission on iPhone Duo?
+
+No. Larktun for iOS embeds networking inside the app using `tsnet`, so it never requires a system VPN profile, never routes traffic from other apps, and runs cleanly alongside corporate VPNs.
+
+### Can I still use third-party Tailscale or Headscale login in v1.20?
+
+Yes. You can enjoy iPhone Duo support and no-VPN SSH, SFTP, and private web browsing with third-party Tailscale or Headscale login. For end-to-end **TCP P2P direct connections**, both peers should run Larktun clients (iOS v1.20+ and desktop/Linux v1.0.3+) on a Larktun network.
+
+## Update Today
+
+Foldable hardware brings pocket portability and big-screen remote control together, and TCP P2P direct connections make getting straight to your devices much more dependable across real-world networks.
+
+Download or update directly on the **[App Store (Larktun v1.20)](https://apps.apple.com/app/云雀通/id6767086284)**, and visit the [Larktun Download Page](https://larktun.com/download) to keep your desktop and Linux peers on **v1.0.3+**.
+
+Further reading:
+
+- [Full Multi-Platform Changelog (iOS v1.20 & Desktop/Linux v1.0.3)](/changelog)
+- [Larktun iOS App Overview: No-VPN Mesh, WebRTC, RDP, SSH & AI Assistant](/docs/introduction/ios-app-overview)
+- [Larktun WebRTC Remote Control: Control Windows and Mac from iPhone & iPad](/blog/larktun-webrtc-remote-control)
+- [Larktun vs. Tailscale vs. EasyTier: How to Choose the Right Mesh VPN](/blog/larktun-vs-tailscale-vs-easytier)
+- [Putting Larktun Networking Inside an App Without VPN Permission](/blog/larktun-tsnet-app-without-vpn-permission)

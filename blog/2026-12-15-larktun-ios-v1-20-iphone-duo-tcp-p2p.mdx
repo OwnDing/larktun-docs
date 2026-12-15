@@ -1,0 +1,229 @@
+---
+slug: larktun-ios-v1-20-iphone-duo-tcp-p2p
+title: "云雀通 Larktun iOS v1.20 发布：适配 iPhone Duo 折叠屏，新增 TCP P2P 直连"
+description: "云雀通 Larktun iOS 客户端升级至 v1.20，正式适配苹果折叠屏 iPhone Duo，并新增 TCP P2P 直连功能，改善 UDP 受限与运营商限速环境下的直连成功率与稳定性。不占用系统 VPN 权限，现可直接从 App Store 下载更新。"
+authors: [ownding]
+tags: [larktun, mobile, remote-access, remote-work, zero-trust-networking, tsnet, vpn]
+keywords:
+  - 云雀通 Larktun v1.20
+  - Larktun iOS 1.20
+  - iPhone Duo 远程控制
+  - iPhone Duo 异地组网
+  - iPhone Duo SSH 客户端
+  - iPhone Duo 远程桌面
+  - 苹果折叠屏远程办公
+  - TCP P2P 直连
+  - TCP 直连 异地组网
+  - UDP 限速 P2P 直连
+  - 国区 App Store 组网 App
+  - 免 VPN 权限 iOS 组网
+image: /img/blog/ios-v1-20-iphone-duo-tcp-p2p/ios-v1-20-overview.svg
+---
+
+import Head from '@docusaurus/Head';
+
+**云雀通 Larktun iOS 客户端现已升级至 v1.20，可以直接从 [App Store](https://apps.apple.com/app/云雀通/id6767086284) 下载或更新（支持中国大陆区 App Store，无需海外 Apple ID）。**
+
+这次 v1.20 聚焦两件直接影响移动端体验的大事：
+
+1. **正式支持苹果折叠屏 iPhone Duo**：适配外屏速览与 7.6 英寸展开内屏形态，让随身携带的手机展开即成远程运维、WebRTC 远控与移动办公工作台；
+2. **新增 TCP P2P 直连功能**：在运营商 UDP 限速、校园网、酒店 Wi-Fi 或企业防火墙限制 UDP 的复杂网络环境下，依然可以建立基于 TCP 的点对点直连链路，显著提升直连成功率与传输稳定性。
+
+与以往版本一样，云雀通 iOS App 依然基于 `tsnet` 在应用内完成组网，**不占用系统 VPN 权限**，可以和公司 VPN 或其他网络工具并行使用。
+
+{/* truncate */}
+
+![云雀通 Larktun iOS v1.20 更新概览：适配 iPhone Duo 双屏形态，新增 TCP P2P 直连与桌面端 v1.0.3+ 协同，App Store 直接下载](/img/blog/ios-v1-20-iphone-duo-tcp-p2p/ios-v1-20-overview.svg)
+
+## 一览 Larktun iOS v1.20 核心升级
+
+| 升级维度 | v1.20 变化 | 带来的实际体验提升 |
+| --- | --- | --- |
+| **新设备形态适配** | **原生支持 iPhone Duo** | 告别未适配应用在折叠屏内屏上的黑边缩放；合上外屏单手查状态，展开 7.6 英寸内屏直接进行 SSH、RDP、WebRTC 远控与多标签浏览 |
+| **直连传输能力** | **新增 TCP P2P 直连** | 应对运营商 UDP QoS 限速、UDP 丢包与受限防火墙，提高点对点直连成功率，降低回退中继的概率 |
+| **跨端协同直连** | 配合 **Windows / macOS / Linux v1.0.3+** | 移动端与电脑、服务器两端统一支持 TCP P2P 直连，远控画面、SSH 交互与文件传输更稳更顺手 |
+| **获取与接入方式** | **[App Store 直接下载](https://apps.apple.com/app/云雀通/id6767086284)** · 免系统 VPN | 国区与全球 App Store 直接安装更新；应用内闭环组网，不抢占系统 VPN 通道 |
+
+## 适配 iPhone Duo：把「应急手机」和「口袋工作台」合二为一
+
+以前在移动设备上远程处理服务器或电脑，经常要在两种设备间做取舍：普通直板 iPhone 随身带着最方便，但敲几行 SSH 命令、操作 Windows/Mac 远程桌面或看复杂的 NAS 后台时屏幕偏小；iPad 屏幕大、配合多标签和外接屏非常顺手，却不可能每次出门都背在包里。
+
+苹果首款折叠屏 **iPhone Duo** 恰好站在两者中间——合上是紧凑趁手的 **5.4 英寸外屏**，展开是一块接近小尺寸平板的 **7.6 英寸大屏**。如果没有针对折叠屏完成适配，App 在展开时容易被限制在带黑边的兼容窗口里，白白浪费了大屏空间。
+
+**云雀通 iOS v1.20 针对 iPhone Duo 的设备形态与日常使用习惯完成了适配**，让你在不同开合状态下都能自然衔接正在做的事：
+
+### 合上外屏：单手随手确认状态
+
+在通勤路上、会议间隙或临时接到告警时，不需要展开屏幕，在 5.4 英寸外屏上就能快速完成轻操作：
+
+- **一眼看清设备在线状态**：确认家里 NAS、软路由、办公电脑或云服务器是否在线；
+- **一键 Ping 连通性检测**：快速确认目标延迟与当前链路是直连还是中继；
+- **查收文件与唤起 AI 助手**：快速查看通过文件互传收到的日志和截图，或直接向内置 [AI 助手](/docs/introduction/ai-assistant) 提问查找设备入口。
+
+### 展开 7.6 英寸内屏：随时进入远程工作台
+
+需要真正动手处理问题时，把 iPhone Duo 展开，云雀通内置的一整套远程访问工具立刻有了舒展的施展空间：
+
+- **WebRTC 远控与 RDP 远程桌面更清晰**：操控家里的 Windows 或公司 Mac 时，窗口细节、代码编辑器、弹窗按钮都能看得更清楚，配合触控/鼠标模式与快捷键条，临时改文档、看渲染进度、点确认任务不再局促（详见 [WebRTC 远程控制操作说明](/docs/getting-started/webrtc-remote-control)）；
+- **SSH 终端与 SFTP 文件管理更从容**：更宽的显示区域可以呈现更多终端行列，查看滚动日志、编辑配置文件、同时借助 SFTP 上传下载文件，不再被虚拟键盘挤得只剩两三行；
+- **内置多标签浏览器访问内网服务**：顺手打开 OpenWrt、群晖 NAS、Home Assistant、Grafana、Swagger 或 ComfyUI 等内网 Web 控制台，不用在多个 App 之间来回切；
+- **智能发现与收藏一键直达**：组网后自动识别网络中的常见服务，展开屏幕点一下收藏就能直奔工作现场。
+
+更重要的是，所有这些能力依然运行在 **不占用系统 VPN 权限** 的 `tsnet` 应用内网络之上。就算你的 iPhone Duo 正挂着企业 VPN 或其他网络代理，打开云雀通也不会打断系统现有连接，安全边界清晰可控（原理详见 [无需 VPN 权限的 iOS 组网 App](/docs/topics/ios-app-without-vpn-permission)）。
+
+## 新增 TCP P2P 直连：应对 UDP 限速与受限网络，全面提升直连体验
+
+除了 iPhone Duo 适配，**TCP P2P 直连**是 v1.20 在底层网络体验上最实在的一次升级——不仅 iPhone Duo，**所有 iPhone 与 iPad 用户升级到 v1.20 后都能直接受益**。
+
+### 为什么传统 UDP P2P 在真实网络里经常“掉链子”？
+
+基于 WireGuard 协议的异地组网默认依赖 **UDP 打洞** 来建立设备间的 P2P 直连。在网络条件良好的家庭宽带之间，UDP 协议轻量、低延迟，表现非常出色。
+
+但在国内与移动办公的真实网络环境中，很多用户都遇到过这样令人头疼的情况：
+
+- **运营商对 UDP 进行 QoS 限速或丢包**：尤其在 4G/5G 蜂窝网络、跨运营商宽带或晚高峰时段，UDP 流量可能被明显限速甚至间歇性断流；
+- **企业网、校园网与酒店 Wi-Fi 限制 UDP 出站**：不少公共或办公网络的防火墙对非标准 UDP 端口管控极严，但通常会放行常规 TCP 流量；
+- **复杂 NAT 环境下 UDP 打洞失败**：一旦 UDP 直连建立失败，流量就会自动回退到中继服务器（DERP）转发。虽然中继能保证“连得上”，但相比点对点直连，延迟会多出一跳，大流量场景（例如高画质远控、大文件传输）也会受到中继带宽约束。
+
+### v1.20 的解法：引入 TCP P2P 直连，补齐直连最后一块拼图
+
+在 Larktun iOS v1.20 中，我们新增了 **TCP P2P 直连**能力。当两端处于 UDP 受限、运营商 UDP 限速或 UDP 打洞困难的网络环境时，客户端可以尝试建立**基于 TCP 的点对点直连链路**，而不是立刻退回中继转发。
+
+下面这张表能更直观地看到云雀通目前的三层连通策略：
+
+| 链路类型 | 适用网络环境 | 核心特点与优势 |
+| --- | --- | --- |
+| **UDP P2P 直连** | 常规家庭宽带、开放型 NAT、UDP 畅通网络 | 经典 WireGuard 直连路径，协议开销低、延迟低 |
+| **TCP P2P 直连（v1.20 新增）** | **UDP 受限防火墙、运营商 UDP QoS 限速、校园网 / 酒店 / 企业 Wi-Fi** | 在 UDP 不可用或抖动严重时仍建立点对点直连，减少被迫走中继的情况，连接更稳 |
+| **国内 / 专用 / 自建 DERP 中继** | 极端对称 NAT 或两端均禁止直连的网络 | 自动无缝兜底，默认提供国内共享中继，也支持升级专用中继或挂载自建 DERP |
+
+对日常使用来说，TCP P2P 直连带来的改善会直接体现在高频场景里：
+
+- **WebRTC 远控与 RDP 远程桌面更稳**：减少因为运营商 UDP 丢包造成的画面卡死、花屏或操作延迟突增；
+- **SSH 终端敲命令更跟手**：在酒店、高铁或公司内网排查服务器故障时，尽量走点对点直连，按键回显更利落；
+- **SFTP、文件互传与 NAS 浏览更快**：不再受限于共享中继单线带宽，更好地跑出双方宽带本身的上行与下行能力。
+
+当然，我们依然坚持如实说明技术边界：TCP P2P 能明显拓宽可直连的网络范围并缓解 UDP 限速问题，但最终能否成功直连及实际速率，仍然取决于两端所处的具体 NAT 类型、防火墙策略以及双方宽带带宽。如果遇到极端受限的隔离网络，云雀通仍会自动平滑回退到端到端加密的中继节点，确保设备始终可达，所有访问继续受云雀通零信任身份与 ACL 规则保护。
+
+### 别忘了同步更新桌面与 Linux 客户端（v1.0.3+）
+
+点对点直连是**两端协同**完成的。我们已经在稍早的 **Windows、macOS 与 Linux v1.0.3** 版本中率先加入了 TCP P2P 直连能力（详见 [多端更新日志](/changelog)）。
+
+为了让你的 iPhone / iPhone Duo / iPad 与家里的电脑、办公室主机或 Linux 服务器之间顺利启用 TCP P2P 直连，建议将**对端电脑与 Linux 客户端同步更新至 v1.0.3 或更高版本**。
+
+## 如何下载或升级到云雀通 Larktun v1.20
+
+现在就可以通过以下几步完成升级：
+
+1. **从 App Store 直接下载 / 更新 iOS 客户端**
+   - 直接点击打开 **[App Store 云雀通下载页](https://apps.apple.com/app/云雀通/id6767086284)**，或在你的 **iPhone Duo、iPhone、iPad** 上打开 App Store（支持中国大陆区与全球 App Store，无需折腾海外 Apple ID）搜索 **「云雀通」** / **「Larktun」**，即可直接安装或更新至 **v1.20**；
+   - 也可以通过 [云雀通下载页](https://larktun.com/download) 查看全平台客户端入口。
+2. **将电脑 / 服务器端同步更新到 v1.0.3+**
+   - 前往 [云雀通下载页](https://larktun.com/download) 更新 Windows、macOS 客户端，或参考 [Linux 安装与登入指南](/docs/getting-started/linux-install-larktun) 升级 Linux 节点，让两端完整发挥 TCP P2P 直连体验。
+3. **验证直连状态**
+   - 打开云雀通 App，点击任意在线设备发起一次 **Ping** 或查看连接诊断，即可确认当前设备的延迟与直连状态。
+
+如果你是第一次接触云雀通，几分钟就能按 [快速开始](/docs/getting-started/quick-start) 搭起自己的私有网络；如果你已经在使用原版 Tailscale 或自建 Headscale，也可以直接从 App Store 下载云雀通 v1.20，通过 [iOS 第三方登入](/docs/getting-started/ios-third-party-login) 接入已有网络，在 iPhone Duo 上免 VPN 体验内置 SSH、SFTP 和内网浏览器。
+
+## 几个立即可用的典型场景
+
+- **差旅途中的折叠屏远控**：在酒店 Wi-Fi 或高铁移动网络下，展开 iPhone Duo 的 7.6 英寸内屏，借助 TCP P2P 直连打开 WebRTC 远控或 RDP，接手办公室电脑上正在运行的导出任务或修改方案，不必特意打开笔记本电脑。
+- **运营商 UDP 限速下的稳定运维**：外出用 5G 网络 SSH 登录云服务器或拉取 SFTP 日志，过去容易因 UDP 限速丢包而卡顿，升级到 iOS v1.20 + Linux v1.0.3 后，通过 TCP P2P 直连获得更稳定的终端手感。
+- **不与公司 VPN 冲突的随身双网络**：iPhone Duo 上挂着公司 VPN 处理工作消息的同时，直接打开云雀通访问家里 OpenWrt 路由器、群晖 NAS 或本地部署的 AI Agent 服务，互不抢占系统 VPN 槽位。
+
+<Head>
+  <script type="application/ld+json">{JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: '云雀通 Larktun iOS v1.20 可以直接从国区 App Store 下载吗？',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: '可以。云雀通 Larktun iOS 客户端已上架中国大陆区及全球 App Store，无需准备或切换海外 Apple ID。可直接打开 App Store 链接 https://apps.apple.com/app/云雀通/id6767086284 或在 App Store 搜索“云雀通”/“Larktun”下载安装或更新至 v1.20，也可以通过 larktun.com/download 获取全平台客户端。',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: '我没有 iPhone Duo，普通 iPhone 或 iPad 升级到 v1.20 有什么提升？',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: '同样非常推荐升级。v1.20 新增的 TCP P2P 直连功能面向所有 iPhone 和 iPad 设备生效。在运营商 UDP 限速、校园网、酒店 Wi-Fi 或企业防火墙限制 UDP 的环境下，TCP P2P 直连可以显著提升点对点直连成功率与稳定性，改善 WebRTC 远控、RDP、SSH 和文件传输体验。',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: '使用 TCP P2P 直连需要手动配置吗？对端设备需要升级吗？',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: '不需要复杂的手动网络配置，客户端会自动协商与选择可用的直连路径。但点对点 TCP 直连需要通信两端共同支持，建议将你的 Windows、macOS 或 Linux 客户端同步升级到 v1.0.3 或更高版本，以获得最佳直连效果。',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'TCP P2P 直连会取代原来的 UDP 直连和 DERP 中继吗？',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: '不会取代，而是形成互补。网络畅通时系统依然可走低开销的 UDP P2P 直连；当 UDP 受限、丢包或被运营商限速时，TCP P2P 直连提供新的点对点通路；若两端均处于极端受限 NAT 环境，云雀通仍会自动回退到国内共享中继、专用中继或自建 DERP 节点，保证全程端到端加密且随时可达。',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: '在 iPhone Duo 上使用云雀通需要开启系统 VPN 权限吗？',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: '不需要。云雀通 iOS App 基于 tsnet 在应用内部完成组网，不申请系统 VPN 权限，也不会接管手机上其他 App 的流量，因此可以与公司 VPN 或其他代理工具同时并行使用。',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: '使用第三方 Tailscale 或自建 Headscale 登入时，能体验 v1.20 的新功能吗？',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: '可以正常体验 iPhone Duo 折叠屏适配以及免系统 VPN 权限的内置 SSH、SFTP、Web 浏览等移动端工具能力。若希望完整使用云雀通两端协同的 TCP P2P 直连能力，建议通信两端均使用云雀通客户端（iOS v1.20+ 与桌面/Linux v1.0.3+）并接入云雀通网络。',
+        },
+      },
+    ],
+  })}</script>
+</Head>
+
+## 常见问题（FAQ）
+
+### 云雀通 Larktun iOS v1.20 可以直接从国区 App Store 下载吗？
+
+可以。云雀通 Larktun iOS 客户端已上架中国大陆区及全球 App Store，无需准备或切换海外 Apple ID。可直接前往 [App Store 云雀通直达页面](https://apps.apple.com/app/云雀通/id6767086284) 或在 App Store 搜索 **“云雀通”** / **“Larktun”** 下载安装或更新至 v1.20，也可以通过 [云雀通下载页](https://larktun.com/download) 获取全平台客户端。
+
+### 我没有 iPhone Duo，普通 iPhone 或 iPad 升级到 v1.20 有什么提升？
+
+同样非常推荐升级。v1.20 新增的 **TCP P2P 直连**面向所有 iPhone 和 iPad 设备生效。在运营商 UDP 限速、校园网、酒店 Wi-Fi 或企业防火墙限制 UDP 的环境下，TCP P2P 直连可以显著提升点对点直连成功率与稳定性，直接改善 WebRTC 远控、RDP、SSH 和文件传输体验。
+
+### 使用 TCP P2P 直连需要手动配置吗？对端设备需要升级吗？
+
+不需要复杂的手动网络配置，客户端会自动协商与选择可用的直连路径。但点对点 TCP 直连需要通信两端共同支持，建议将你的 **Windows、macOS 或 Linux 客户端同步升级到 v1.0.3 或更高版本**，以获得最佳直连效果。
+
+### TCP P2P 直连会取代原来的 UDP 直连和 DERP 中继吗？
+
+不会取代，而是形成互补。网络畅通时系统依然可走低开销的 UDP P2P 直连；当 UDP 受限、丢包或被运营商限速时，TCP P2P 直连提供新的点对点通路；若两端均处于极端受限 NAT 环境，云雀通仍会自动回退到国内共享中继、专用中继或自建 DERP 节点，保证全程端到端加密且随时可达。
+
+### 在 iPhone Duo 上使用云雀通需要开启系统 VPN 权限吗？
+
+不需要。云雀通 iOS App 基于 `tsnet` 在应用内部完成组网，不申请系统 VPN 权限，也不会接管手机上其他 App 的流量，因此可以与公司 VPN 或其他代理工具同时并行使用。
+
+### 使用第三方 Tailscale 或自建 Headscale 登入时，能体验 v1.20 的新功能吗？
+
+可以正常体验 iPhone Duo 折叠屏适配以及免系统 VPN 权限的内置 SSH、SFTP、Web 浏览等移动端工具能力。若希望完整使用云雀通两端协同的 **TCP P2P 直连**能力，建议通信两端均使用云雀通客户端（iOS v1.20+ 与桌面/Linux v1.0.3+）并接入云雀通网络。
+
+## 立即更新体验
+
+折叠屏把手机的便携和大屏的效率拉到了同一个口袋里，而 TCP P2P 直连则把复杂网络下的直连体验又往前推了一步。
+
+现在就可以直接前往 **[App Store 下载 / 更新云雀通 Larktun v1.20](https://apps.apple.com/app/云雀通/id6767086284)**，并访问 [云雀通下载页](https://larktun.com/download) 同步更新电脑与服务器客户端。
+
+更多相关阅读：
+
+- [查看完整多端更新日志（iOS v1.20 & 桌面/Linux v1.0.3）](/changelog)
+- [iOS 客户端功能介绍：免 VPN 组网、WebRTC 远控、RDP、SSH 与 AI 助手](/docs/introduction/ios-app-overview)
+- [WebRTC 远程控制正式上线：iPhone/iPad 随时连接 Windows 与 Mac](/blog/larktun-webrtc-remote-control)
+- [Larktun（云雀通）、Tailscale、EasyTier 全面对比：三款异地组网工具怎么选？](/blog/larktun-vs-tailscale-vs-easytier)
+- [不申请 VPN 权限，把云雀通网络装进 App](/blog/larktun-tsnet-app-without-vpn-permission)

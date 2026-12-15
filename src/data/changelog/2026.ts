@@ -53,6 +53,17 @@ export const CHANGELOG_2026: ChangelogEntry[] = [
     },
     links: [
       {
+        label: {
+          zh: 'v1.20 发布详解（iPhone Duo 与 TCP 直连）',
+          en: 'v1.20 Release Post (iPhone Duo & TCP P2P)',
+        },
+        to: '/blog/larktun-ios-v1-20-iphone-duo-tcp-p2p',
+      },
+      {
+        label: {zh: 'App Store 下载', en: 'Download on App Store'},
+        href: 'https://apps.apple.com/app/%E4%BA%91%E9%9B%80%E9%80%9A/id6767086284',
+      },
+      {
         label: {zh: 'iOS 客户端功能介绍', en: 'iOS App Overview'},
         to: '/docs/introduction/ios-app-overview',
       },
