@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680" xml:lang="en-US" role="img" aria-labelledby="title desc">
+  <title id="title">Larktun iOS v1.20: iPhone Duo Support and TCP P2P Direct Connections</title>
+  <desc id="desc">Architecture overview of Larktun iOS v1.20 featuring native support for Apple's foldable iPhone Duo, TCP P2P direct connections for UDP-restricted networks paired with Windows/macOS/Linux v1.0.3+, in-app networking without system VPN permission, and direct download on the App Store.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#172554"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#818cf8"/>
+    </linearGradient>
+    <linearGradient id="tcpGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0284c7" stop-opacity=".35"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity=".28"/>
+    </linearGradient>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; fill: #f8fafc; }
+      .muted { fill: #cbd5e1; }
+      .subtle { fill: #94a3b8; }
+      .accent { fill: #7dd3fc; }
+      .emerald { fill: #6ee7b7; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="680" rx="32" fill="url(#bg)"/>
+  <circle cx="1110" cy="70" r="240" fill="#6366f1" opacity=".13"/>
+  <circle cx="100" cy="630" r="210" fill="#38bdf8" opacity=".09"/>
+
+  <!-- Top Header -->
+  <text x="64" y="68" font-size="18" font-weight="700" class="accent" letter-spacing="1.2">LARKTUN iOS v1.20 · RELEASE ANNOUNCEMENT</text>
+  <rect x="868" y="42" width="268" height="38" rx="19" fill="#34d399" fill-opacity=".14" stroke="#34d399" stroke-opacity=".5"/>
+  <text x="1002" y="67" text-anchor="middle" font-size="15.5" font-weight="700" class="emerald">Available on the App Store</text>
+
+  <text x="64" y="138" font-size="42" font-weight="750">iPhone Duo Support &amp; TCP P2P Direct</text>
+  <text x="64" y="182" font-size="20.5" class="muted">Foldable pocket workbench · Faster P2P in UDP-restricted networks · No system VPN required</text>
+
+  <!-- Connection Lines -->
+  <g fill="none" stroke-width="2.5">
+    <path d="M424 358 H462" stroke="#38bdf8" stroke-dasharray="6 5"/>
+    <path d="M768 358 H806" stroke="#34d399" stroke-dasharray="6 5"/>
+  </g>
+  <polygon points="462,358 453,353 453,363" fill="#38bdf8"/>
+  <polygon points="806,358 797,353 797,363" fill="#34d399"/>
+
+  <!-- Left Panel: iPhone Duo Folded + Unfolded -->
+  <g transform="translate(64, 224)">
+    <rect width="360" height="268" rx="22" fill="#ffffff" fill-opacity=".045" stroke="#475569" stroke-width="1.5"/>
+    <text x="24" y="34" font-size="16" font-weight="700" class="accent">iPhone Duo Dual-Form Ready</text>
+
+    <!-- Folded Phone (5.4") -->
+    <rect x="24" y="68" width="76" height="142" rx="16" fill="#0f172a" stroke="#94a3b8" stroke-width="2"/>
+    <rect x="31" y="82" width="62" height="114" rx="8" fill="#1e293b"/>
+    <rect x="38" y="92" width="48" height="10" rx="4" fill="#38bdf8" opacity=".65"/>
+    <rect x="38" y="110" width="48" height="18" rx="4" fill="#334155"/>
+    <circle cx="46" cy="119" r="3" fill="#34d399"/>
+    <rect x="53" y="116" width="27" height="5" rx="2.5" fill="#cbd5e1"/>
+    <rect x="38" y="135" width="48" height="18" rx="4" fill="#334155"/>
+    <circle cx="46" cy="144" r="3" fill="#34d399"/>
+    <rect x="53" y="141" width="24" height="5" rx="2.5" fill="#94a3b8"/>
+    <rect x="38" y="160" width="48" height="24" rx="5" fill="#0284c7" fill-opacity=".3"/>
+    <text x="62" y="176" text-anchor="middle" font-size="11" font-weight="600" class="accent">Ping</text>
+    <text x="62" y="234" text-anchor="middle" font-size="12.5" class="subtle">Folded · Quick Check</text>
+
+    <!-- Unfolded iPhone Duo (7.6") -->
+    <rect x="118" y="52" width="218" height="162" rx="18" fill="#0f172a" stroke="url(#accentGrad)" stroke-width="2.2"/>
+    <rect x="126" y="60" width="202" height="146" rx="11" fill="#1e293b"/>
+    <!-- Subtle center fold line -->
+    <line x1="227" y1="60" x2="227" y2="206" stroke="#38bdf8" stroke-opacity=".22" stroke-width="1.5" stroke-dasharray="4 4"/>
+    <!-- Left pane: SSH Terminal -->
+    <rect x="134" y="69" width="86" height="128" rx="7" fill="#0f172a"/>
+    <text x="142" y="86" font-size="11" font-weight="700" class="emerald">SSH Shell</text>
+    <rect x="142" y="96" width="66" height="5" rx="2.5" fill="#38bdf8" opacity=".7"/>
+    <rect x="142" y="108" width="52" height="5" rx="2.5" fill="#94a3b8"/>
+    <rect x="142" y="120" width="70" height="5" rx="2.5" fill="#cbd5e1" opacity=".8"/>
+    <rect x="142" y="132" width="46" height="5" rx="2.5" fill="#94a3b8" opacity=".6"/>
+    <rect x="142" y="148" width="64" height="5" rx="2.5" fill="#34d399" opacity=".7"/>
+    <rect x="142" y="160" width="54" height="5" rx="2.5" fill="#94a3b8" opacity=".5"/>
+    <!-- Right pane: WebRTC / RDP / Web -->
+    <rect x="234" y="69" width="86" height="128" rx="7" fill="#172554"/>
+    <text x="242" y="86" font-size="11" font-weight="700" class="accent">Remote / Web</text>
+    <rect x="242" y="96" width="70" height="52" rx="6" fill="#2563eb" fill-opacity=".35" stroke="#38bdf8" stroke-opacity=".4"/>
+    <rect x="249" y="106" width="44" height="6" rx="3" fill="#7dd3fc"/>
+    <rect x="249" y="118" width="54" height="5" rx="2.5" fill="#cbd5e1" opacity=".65"/>
+    <rect x="249" y="129" width="38" height="5" rx="2.5" fill="#cbd5e1" opacity=".45"/>
+    <rect x="242" y="157" width="70" height="31" rx="6" fill="#0f172a" fill-opacity=".7"/>
+    <text x="277" y="177" text-anchor="middle" font-size="10.5" class="muted">RDP · WebRTC</text>
+    <text x="227" y="234" text-anchor="middle" font-size="12.5" class="accent">Unfolded · 7.6" Workbench</text>
+  </g>
+
+  <!-- Center Panel: Dual-Stack P2P Direct Engine -->
+  <g transform="translate(462, 224)">
+    <rect width="306" height="268" rx="22" fill="#1e3a5f" fill-opacity=".38" stroke="url(#accentGrad)" stroke-width="2"/>
+    <text x="22" y="34" font-size="17" font-weight="700">Smart P2P Path Engine</text>
+    <text x="22" y="56" font-size="13" class="subtle">Direct-first routing · Seamless fallback</text>
+
+    <!-- Path 1: UDP P2P -->
+    <rect x="22" y="74" width="262" height="48" rx="12" fill="#0f172a" fill-opacity=".75" stroke="#475569"/>
+    <text x="38" y="96" font-size="15" font-weight="700">UDP P2P Direct</text>
+    <text x="38" y="114" font-size="12" class="subtle">Low-overhead direct WireGuard path</text>
+
+    <!-- Path 2: NEW TCP P2P -->
+    <rect x="22" y="132" width="262" height="62" rx="12" fill="url(#tcpGrad)" stroke="#34d399" stroke-width="1.8"/>
+    <rect x="222" y="142" width="50" height="20" rx="10" fill="#34d399" fill-opacity=".22"/>
+    <text x="247" y="156" text-anchor="middle" font-size="11" font-weight="700" class="emerald">NEW</text>
+    <text x="38" y="158" font-size="16" font-weight="750" class="emerald">TCP P2P Direct</text>
+    <text x="38" y="180" font-size="12" class="muted">Direct P2P over TCP when UDP is throttled</text>
+
+    <!-- Path 3: DERP Fallback -->
+    <rect x="22" y="204" width="262" height="46" rx="12" fill="#0f172a" fill-opacity=".55" stroke="#334155"/>
+    <text x="38" y="225" font-size="14" font-weight="600" class="muted">Managed / Self-Hosted DERP</text>
+    <text x="38" y="242" font-size="12" class="subtle">Automatic encrypted fallback under strict NAT</text>
+  </g>
+
+  <!-- Right Panel: Target Devices -->
+  <g transform="translate(806, 224)">
+    <rect width="330" height="268" rx="22" fill="#ffffff" fill-opacity=".045" stroke="#475569" stroke-width="1.5"/>
+    <text x="22" y="34" font-size="17" font-weight="700">Your Private Network</text>
+    <text x="22" y="56" font-size="13" class="subtle">End-to-end encrypted · Zero public ports</text>
+
+    <rect x="22" y="74" width="286" height="54" rx="12" fill="#0f172a" fill-opacity=".7" stroke="#334155"/>
+    <text x="38" y="97" font-size="15" font-weight="700">Windows / macOS / Linux</text>
+    <text x="38" y="117" font-size="12" class="accent">Paired with v1.0.3+ for TCP P2P Direct</text>
+
+    <rect x="22" y="138" width="286" height="52" rx="12" fill="#0f172a" fill-opacity=".7" stroke="#334155"/>
+    <text x="38" y="160" font-size="15" font-weight="700">NAS / OpenWrt / Docker</text>
+    <text x="38" y="179" font-size="12" class="muted">Private Web UIs · SFTP · Subnet Routing</text>
+
+    <rect x="22" y="200" width="286" height="50" rx="12" fill="#1e293b" fill-opacity=".85" stroke="#334155"/>
+    <text x="38" y="222" font-size="14" font-weight="600" class="emerald">All-in-One Mobile Workbench</text>
+    <text x="38" y="240" font-size="12" class="subtle">WebRTC · RDP · SSH · Browser · AI Assistant</text>
+  </g>
+
+  <!-- Bottom 3 Cards -->
+  <g fill="#ffffff" fill-opacity=".055" stroke="#334155">
+    <rect x="64" y="518" width="340" height="96" rx="18"/>
+    <rect x="430" y="518" width="340" height="96" rx="18"/>
+    <rect x="796" y="518" width="340" height="96" rx="18"/>
+  </g>
+  <text x="86" y="556" font-size="21" font-weight="700">Built for iPhone Duo</text>
+  <text x="86" y="590" font-size="15" class="muted">5.4" quick checks · 7.6" unfolded workspace</text>
+
+  <text x="452" y="556" font-size="21" font-weight="700">TCP P2P Direct</text>
+  <text x="452" y="590" font-size="15" class="muted">Stay direct under UDP throttling &amp; blocks</text>
+
+  <text x="818" y="556" font-size="21" font-weight="700">Direct on App Store</text>
+  <text x="818" y="590" font-size="15" class="muted">No system VPN · China &amp; global App Store</text>
+
+  <!-- Footer -->
+  <text x="64" y="652" font-size="14.5" class="subtle">docs.larktun.com · Larktun iOS v1.20 Release Overview (conceptual architecture illustration)</text>
+</svg>

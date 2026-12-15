@@ -1,0 +1,145 @@
+---
+title: "Windows 无显示器 WebRTC 远控黑屏：安装虚拟屏解决方法"
+description: Windows 电脑未连接显示器时，使用云雀通 Larktun WebRTC 远程控制提示连接成功但画面黑屏？了解黑屏原因，并通过安装 ParsecVDisplay 虚拟显示器快速恢复正常远控画面。
+keywords:
+  - Windows 无显示器 WebRTC 黑屏
+  - 云雀通 WebRTC 黑屏
+  - Larktun 远控黑屏
+  - 无显示器远程控制黑屏
+  - Windows 虚拟显示器
+  - Windows 虚拟屏驱动
+  - ParsecVDisplay 下载
+  - 无头 Windows 远程桌面黑屏
+sidebar_label: Windows 无显示器远控黑屏
+sidebar_position: 5
+---
+
+import Head from '@docusaurus/Head';
+
+当被控的 Windows 电脑（如客厅小主机、迷你主机、家庭服务器、机房主机或拔掉显示器的台式机）**没有连接物理显示器**时，使用云雀通 **WebRTC 远程控制** 可能会出现这样的现象：
+
+- App 提示**连接成功**，控制会话已经建立，也没有报 Token 错误或网络超时；
+- 但远控界面**一直显示黑屏**，看不到 Windows 桌面画面。
+
+**解决方法很直接**：在目标 Windows 电脑上安装一个虚拟显示器（虚拟屏），让系统正常渲染桌面画面，WebRTC 远控画面就会立刻恢复正常。
+
+:::important[先确认症状是否符合本页场景]
+本页专门处理 **“Windows 未接显示器，WebRTC 已连上但画面黑屏”** 的问题。如果你的情况是根本连不上、提示令牌错误或一直停在协商阶段，请先查看 [WebRTC 远程控制操作说明](../getting-started/webrtc-remote-control) 中的端口（TCP `8771` / `3478`）、Host 服务状态与 ACL 排查项。
+:::
+
+## 为什么 Windows 没有显示器会黑屏？
+
+云雀通 WebRTC 服务端（Larktun Host）采集的是 Windows 图形系统当前实际输出的桌面画面。
+
+当一台 Windows 电脑**没有接入任何物理显示器**（或者显示器电源被彻底关闭、信号线拔除导致显卡检测不到输出设备）时，Windows 会停止激活显示输出与桌面帧缓冲。此时：
+
+1. 云雀通私有网络链路和 WebRTC 会话本身是正常的，所以客户端会显示**连接成功**；
+2. 但由于系统当前没有可采集的活动显示器，Host 采集不到渲染好的桌面图像，客户端只能看到**黑屏**。
+
+安装虚拟显示器驱动后，Windows 会识别到一块可用的虚拟屏幕并正常渲染桌面，WebRTC 服务端即可顺利采集并传输画面。
+
+## 解决步骤：安装 ParsecVDisplay 虚拟屏
+
+我们提供了国内高速镜像下载的 **ParsecVDisplay v0.45** 安装包（基于 Parsec Virtual Display Driver），支持 **64 位 Windows 10 / Windows 11 及 Windows Server 2019 及以上系统**，无需购买硬件显卡欺骗器即可在软件层创建虚拟显示器。
+
+### 第 1 步：下载虚拟屏安装包
+
+在目标 Windows 电脑上下载安装包：
+
+- **直接下载地址**：[ParsecVDisplay-v0.45-setup.exe](https://download2.larktun.com/ParsecVDisplay-v0.45-setup.exe)
+
+:::tip[目标电脑当前已经没有显示器，怎么操作安装？]
+如果这台 Windows 电脑目前已经没接显示器，可以通过以下任意一种方式完成首次安装：
+- 临时接一次显示器或电视完成安装与配置，之后即可拔掉；
+- 如果目标系统是 **Windows 专业版 / 企业版**，可先用 [微软 RDP 远程桌面](../getting-started/rdp-remote-desktop) 登录一次桌面（RDP 会创建独立的远程显示会话，不依赖物理显示器），在里面下载并安装好 ParsecVDisplay，再切回 WebRTC 远控。
+:::
+
+### 第 2 步：运行安装程序
+
+1. 双击下载好的 `ParsecVDisplay-v0.45-setup.exe`，按提示授予**管理员权限（UAC）**，因为安装过程需要注册 Windows 虚拟显示器驱动。
+2. 如遇到 Windows SmartScreen 提示未知发布者，确认文件来自 `https://download2.larktun.com/ParsecVDisplay-v0.45-setup.exe` 后点击 **更多信息 -> 仍要运行**。
+3. 按安装向导默认选项一路完成安装即可。
+
+### 第 3 步：添加虚拟显示器并设置分辨率
+
+1. 安装完成后打开 **ParsecVDisplay**（同时会在 Windows 右下角系统托盘显示图标）。
+2. 确认驱动状态正常后，点击 **Add Display（添加显示器）**，系统就会新增一块虚拟屏幕。
+3. 右键新建的虚拟显示器，或在 Windows **设置 → 系统 → 显示** 中选择合适的分辨率和刷新率：
+   - 手机 / 平板日常 WebRTC 远控，推荐先设为 **`1920×1080`、60Hz**，兼顾清晰度与流畅度；
+   - 如需更高清晰度，也可按客户端屏幕与网络带宽上调（支持 2K / 4K 或自定义分辨率）。
+
+### 第 4 步：开启无人值守推荐选项
+
+为了避免以后重启或长时间不操作再次黑屏，建议在 **ParsecVDisplay** 托盘菜单或设置中勾选以下选项：
+
+| 推荐选项 | 作用说明 |
+| --- | --- |
+| **Run on Startup（开机自启）** | Windows 登录后自动启动 ParsecVDisplay，减少人工干预 |
+| **Fallback Display（无物理屏回退）** | 检测到电脑没有连接物理显示器时，自动启用虚拟屏 |
+| **Keep Screen On（保持屏幕常亮）** | 防止系统息屏或屏保中断远控画面采集 |
+
+### 第 5 步：重新发起 WebRTC 远控验证
+
+完成虚拟屏创建后，回到 iPhone、iPad、Android 手机或平板上的 **云雀通 App**，重新连接目标电脑的 **WebRTC 远控**，此时应该就能正常看到 Windows 桌面并进行键鼠操作。
+
+如果这台电脑同时插了物理显示器和虚拟屏，可以在云雀通 WebRTC 远控界面菜单中使用**多显示器切换**选择对应屏幕。
+
+## 使用注意事项
+
+1. **不要彻底退出 ParsecVDisplay 托盘程序**：Parsec 虚拟显示驱动依赖主程序维持心跳。如果手动关闭/退出托盘程序，虚拟屏会在约 1 秒后自动移除，远控会再次黑屏；平时只需最小化到托盘运行即可。
+2. **重启后尚未登录 Windows 桌面的场景**：ParsecVDisplay 运行在用户登录后会话中。如果无显示器主机重启后停在 Windows 登录界面、且未配置自动登录，虚拟屏可能尚未拉起。若你需要从开机登录界面就始终有硬件级显示输出，也可以额外配合一枚 **HDMI / DP 虚拟显示器插头（硬件显卡欺骗器）**。
+3. **配合电源设置**：长期无人值守远控时，建议在 Windows 电源设置中关闭“自动睡眠 / 休眠”，避免电脑休眠后失联。
+
+<Head>
+  <script type="application/ld+json">{JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: '为什么 Windows 没接显示器时，云雀通 WebRTC 能连上但画面黑屏？',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: '因为 Windows 在没有检测到物理显示器时会停止输出活动桌面帧缓冲，导致 WebRTC Host 虽然网络和会话连接成功，却采集不到渲染画面。安装虚拟显示器软件后即可恢复正常画面。',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: '安装 ParsecVDisplay 虚拟屏后为什么过一会儿又黑屏了？',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: '请检查 ParsecVDisplay 是否仍在系统托盘运行（彻底退出程序会导致虚拟屏自动移除），并确认已勾选 Fallback Display、Run on Startup 和 Keep Screen On，同时检查电脑是否进入了睡眠状态。',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: '安装软件虚拟屏后，还需要买 HDMI 显卡欺骗器吗？',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: '大多数已登录 Windows 桌面的无人值守场景，使用 ParsecVDisplay 软件虚拟屏即可满足需求；但如果你希望主机重启后在首次登录前的锁屏/登录界面也能立刻有显示输出，搭配 HDMI/DP 硬件显卡欺骗器会更省心。',
+        },
+      },
+    ],
+  })}</script>
+</Head>
+
+## 常见问题（FAQ）
+
+### 为什么 Windows 没接显示器时，云雀通 WebRTC 能连上但画面黑屏？
+
+因为 Windows 在没有检测到物理显示器时会停止输出活动桌面帧缓冲，导致 WebRTC Host 虽然网络和会话连接成功，却采集不到渲染画面。安装虚拟显示器软件后即可恢复正常画面。
+
+### 安装 ParsecVDisplay 虚拟屏后为什么过一会儿又黑屏了？
+
+请先检查 **ParsecVDisplay** 是否仍在 Windows 系统托盘中运行（彻底退出程序会导致虚拟屏自动卸载）；其次确认已开启 **Fallback Display**、**Run on Startup** 与 **Keep Screen On**，并检查 Windows 电源管理是否触发了自动睡眠或锁屏熄屏。
+
+### 安装软件虚拟屏后，还需要买 HDMI 显卡欺骗器吗？
+
+大多数保持桌面登录状态的日常远程办公和家用主机场景，使用 **ParsecVDisplay** 软件虚拟屏就已经足够；但如果你希望无显示器主机每次重启后，在首次登录前的系统登录界面也能直接通过 WebRTC 操作，搭配一枚 **HDMI / DP 硬件显卡欺骗器**会更稳妥。
+
+## 相关文档
+
+- [WebRTC 远程控制操作说明](../getting-started/webrtc-remote-control)
+- [使用微软 RDP 远程桌面操作说明](../getting-started/rdp-remote-desktop)
+- [常见问题处理](./common-issues)
+- [诊断方法](./diagnostics)
